@@ -5,6 +5,7 @@ import { encodeFunctionData, type Address } from "viem";
 import { useMetaTx } from "./useMetaTx.js";
 import { fetchAllowance, fetchBalance, checkClaimOnChain } from "./relay.js";
 import { PostRegistryABI } from "../abis.js";
+import { toRegistryText } from "../text.js";
 import { getAddresses } from "../addresses/index.js";
 import type { RelayResponse, ClaimState, SimilarClaim } from "./types.js";
 
@@ -139,7 +140,10 @@ export function useCreateClaim() {
   );
 
   const createClaim = useCallback(
-    async (text: string, skipDuplicateCheck?: boolean): Promise<ClaimState | null> => {
+    async (rawText: string, skipDuplicateCheck?: boolean): Promise<ClaimState | null> => {
+      // The registry refuses invisible characters and unusual spaces (text.ts): what is checked for
+      // duplicates, signed and submitted is the text it accepts.
+      const text = toRegistryText(rawText);
       if (!userAddress) { throw new Error("Wallet not connected"); }
       setLoading(true); setError(null); setTxHash(null); setClaimState(null);
       setIsDuplicate(false); setSimilarClaims([]);

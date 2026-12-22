@@ -20,6 +20,9 @@ export type {
   ContractAddresses,
 } from "./types.js";
 
+// Claim text as the PostRegistry accepts it (December 2026 contracts)
+export { toRegistryText, isRegistryText } from "./text.js";
+
 // Bundle 5 contract cap constants (manually synced to chain values)
 export {
   POST_REGISTRY_MAX_CLAIM_LENGTH,
